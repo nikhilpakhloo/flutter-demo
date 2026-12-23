@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:notes/features/home/screens/home.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -6,7 +7,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Notes',
+      title: 'RTC',
       debugShowCheckedModeBanner: false,
 
       theme: ThemeData(
@@ -23,7 +24,7 @@ class MyApp extends StatelessWidget {
 
       themeMode: ThemeMode.system,
 
-      home: const Placeholder(),
+      home: const HomeScreen(),
     );
   }
 }

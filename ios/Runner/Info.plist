@@ -7,13 +7,17 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Notes</string>
+	<string>RTC</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Camera access is required for video calling.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Microphone access is required for voice calling.</string>
 	<key>CFBundleName</key>
 	<string>notes</string>
 	<key>CFBundlePackageType</key>

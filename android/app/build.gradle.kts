@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.example.notes"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37 // permission_handler_android 14.2+ requires 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

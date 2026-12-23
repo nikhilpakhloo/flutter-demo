@@ -1,30 +1,39 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:notes/app.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('Lobby shows call buttons', (tester) async {
+    dotenv.loadFromString(envString: 'AGORA_APP_ID=test\nAGORA_CHANNEL=demo');
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Video call'), findsOneWidget);
+    expect(find.text('Audio call'), findsOneWidget);
+    expect(find.widgetWithText(TextFormField, 'demo'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('Empty channel name shows validation error', (tester) async {
+    dotenv.loadFromString(envString: 'AGORA_APP_ID=test');
+    await tester.pumpWidget(const MyApp());
+
+    await tester.enterText(find.widgetWithText(TextFormField, 'Channel name'), '');
+    await tester.tap(find.text('Video call'));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Enter a channel name'), findsOneWidget);
+  });
+
+  testWidgets('UID defaults from AGORA_UID and is validated', (tester) async {
+    dotenv.loadFromString(envString: 'AGORA_APP_ID=test\nAGORA_UID=1001');
+    await tester.pumpWidget(const MyApp());
+
+    expect(find.widgetWithText(TextFormField, '1001'), findsOneWidget);
+
+    await tester.enterText(find.widgetWithText(TextFormField, 'Your UID'), '0');
+    await tester.tap(find.text('Video call'));
+    await tester.pump();
+
+    expect(find.text('Enter a positive number'), findsOneWidget);
   });
 }
